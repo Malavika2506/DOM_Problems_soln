@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice Q/A</title>
+</head>
+<body>
+<div class="changeColourbtn" style="display: flex;justify-content: right; margin-top: 10px; ">
+<button id="changeColour" style="height: 30px;">Click here to change background colour</button>
+</div>
+
+<h1 style="text-align: center; margin-top: 30px;">Cyber Square</h1>   
+<p id = "paragraph" style="text-align: center;">Cyber Square Professional is a cutting-edge IT training and placement company with a virtual cloud platform and a global presence across over 10+ countries, featuring branches in the India, UK, Canada, and UAE. Our immersive R&D experience in live projects, combined with a strategic blend of technical and soft skills sessions, equips you to excel in the competitive international IT recruitment arena.</p>
+
+<div class="parahide" style="display: flex; justify-content: center;">
+    <button id="hidePara" style="height: 30px;">Click here to Hide/Show paragraph</button>
+    <button id="toggleColorBtn" style="height: 30px; margin-left: 10px;">Toggle Text Color</button>
+    <button id="UpperCase" style="height: 30px; margin-left: 10px;">To Upper Case</button>
+    <button id="LowerCase" style="height: 30px; margin-left: 10px;">To Lower Case</button>
+
+    <!-- Add a paragraph and two buttons to increase/decrease its font size -->
+    <button id="SizeInc" style="height: 30px; margin-left: 10px;">Increase Font Size</button>
+    <button id="SizeDec" style="height: 30px; margin-left: 10px;">Decrease Font Size</button>
+
+</div>
+
+
+<h2>Courses Offered</h2>
+<ul id="listitems">
+    <li>Python</li>
+    <li>MERN</li>
+    <li>Data Science</li>
+    <li>Devops</li>
+    <li>Flutter</li>
+</ul>
+
+
+<h2>Addition Operation</h2>
+<form onsubmit="event.preventDefault(); getAdd();">
+  <label>Enter Value 1:</label>
+  <input type="text" id="val1" />
+  <br><br>
+
+  <label>Enter Value 2:</label>
+  <input type="text" id="val2" />
+  <br><br>
+
+  <button type="submit">Click To Add</button>
+  <p id="result"></p>
+</form>
+
+<h2>Add a New Course</h2>
+<input type="text" id="newCourse" placeholder="Enter course name" />
+<button id="addCourse">Add Course</button>
+
+<!-- Create two buttons: "Increase" and "Decrease" a number displayed in a <p>. -->
+<h2>No:Of Students Interested</h2>
+<p id="counter">0</p>
+<button id="increaseBtn">Increase</button>
+<button id="decreaseBtn">Decrease</button>
+
+<!-- Create a to-do list. Add items with a delete button for each -->
+<h2>To Do List</h2>
+<form id="todo">
+    <input type="text" id="addtask">
+    <button id="addtaskbtn">Add to task</button>
+</form>
+<ul id="ListTask">
+
+</ul>
+
+<!-- Create a textarea. Show remaining characters live (Max: 100 chars). -->
+
+<h2>Create a text area</h2>
+<textarea id="message" maxlength="100" rows="5" cols="80" placeholder="Type your message..."></textarea>
+<p>Remaining characters: <span id="charCount">100</span></p>
+
+
+<!-- Add a form with name & email. On submit, alert if empty; else show "Welcome, Name!". -->
+
+<h2 style="margin-top: 80px;">Form with name and email</h2>
+<form id="userForm"> 
+    <label for="nameInput">Name:</label>
+    <input type="text" id="nameInput"><br><br>
+    <label for="emailInput">Email Id:</label>
+    <input type="email" id="emailInput"><br><br>
+    <button id="subbtn">Submit</button>
+</form>
+
+<p id="newpara">A paragraph is a collection of words combined together to make a longer unit than a sentence. It's a set of sentences that are well-organized and coherent, and they're all about the same thing. Several sentences often make up a paragraph. There are normally three to eight sentences in a paragraph. Almost all of the writing one reads in a textbook or an article can be grouped into paragraphs if it is longer than a few sentences.</p>
+
+<p id="newpara2"> Nature shows all its vastness and beauty in blue like the ocean. Blue colour and the word can be used to express so many things. Blue is taken as an example to express coldness. It is also associated with the colour of sadness. Like one says when they are sad, ‘I am feeling blue since this morning.’ Blue is also the colour of peace and harmony. Whenever I wear blue coloured clothes I feel beautiful and confident. The colour blue is really soothing for the eyes as well. The Indian national cricket team uniform is blue which is so symbolic of greatness.</p>
+
+<button id="swapContent" style="height: 40px; background-color: blueviolet;">Swap Content</button>
+
+
+<!-- Add a color picker. When color is selected, change a box's background color. -->
+ <h2 style="margin-top: 50px;">Add a color picker. When color is selected, change a box's background color</h2>
+
+
+<div style="display: flex; margin-top: 10px;">
+<div class="box" id="colorBox" style="margin: 10px 10px 50px 50px; background-color: red; border: 2px solid rgb(232, 226, 226); width: 100px; height: 100px;"></div>
+<div style="margin-top: 50px;"><input type="color" id="colorPicker"></div>
+
+</div>
+
+<!-- Display current time in HH:MM:SS format. Update every second -->
+<h2>Display current time in HH:MM:SS format. Update every second</h2>
+<div id="clockDisplay" style="font-size: x-large;"></div>
+
+<!-- Add 3 thumbnail images. On hover, show a larger image beside them. -->
+<h2>Add 3 thumbnail images. On hover, show a larger image beside them</h2>
+<div style="display: flex; gap: 10px;">
+  <img src="flower1.png" class="thumbnail" data-large="large1.jpg" width="60" height="60">
+  <img src="flower2.png" class="thumbnail" data-large="large1.jpg" width="60" height="60">  
+  <img src="flower3.png" class="thumbnail" data-large="large1.jpg" width="60" height="60">  
+  
+  <!-- Large image display -->
+  <img id="largeImage" src="" style="width: 200px; height: 200px; margin-left: 20px; border: 1px solid #ccc;">
+</div>
+
+
+
+<!-- Create a paragraph and a search input. Highlight searched word in the paragraph. -->
+
+<p id="paraSearch">The last sentences of a paragraph might be used to conclude the main theme of that paragraph. This concluding sentence should provide a summary of the details you supplied. If one wishes to write another paragraph the use transition words like additionally, furthermore, moreover, consequently, similarly etc. </p>
+
+<input type="search" id="searchInput">
+<button id="searchWord">Search Word</button>
+
+<!-- Add a div with child elements. On button click, count and show how many children it has. -->
+
+
+
+
+
+
+<script src="domonevent.js"></script>
+</body>
+</html>

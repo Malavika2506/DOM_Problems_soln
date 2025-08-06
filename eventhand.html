@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Handling</title>
+</head>
+<body>
+    <h1>Cyber Square</h1>
+    <p>Loreum snnd snhhf fhn nfhhf </p>
+
+    <button id="mybutton">Click Here</button>
+
+
+    <!-- addEventListener -->
+    <!-- <script>
+        const button = document.getElementById("mybutton");
+        button.addEventListener("click",()  => {
+            console.log("Button Clicked");
+        });
+        
+    </script> -->
+
+    <!-- removeEventListener -->
+    <!-- <script>
+    const button = document.getElementById("mybutton");
+    function clickhandler(){
+        console.log("Button Clicked");
+    }
+    button.addEventListener("click",clickhandler);
+    button.removeEventListener("click", clickhandler);
+    </script> -->
+
+
+    <!-- onclick Properties -->
+    <!-- <script>
+        const button = document.getElementById("mybutton");
+        button.onclick = () => {
+            console.log("button clicked");
+        }
+    </script> -->
+
+
+    <!-- event object -->
+
+    <script>
+        const button = document.getElementById("mybutton");
+        button.addEventListener("click",(event) => {
+            console.log("Button Clicked", event.target);
+        });
+    </script>
+</body>
+</html>
