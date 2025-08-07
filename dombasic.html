@@ -4,15 +4,148 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOM Basic Problems</title>
+
+<style>
+        body {
+      background-color: white;
+      color: black;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Dark mode class */
+    .dark-mode {
+      background-color: black;
+      color: white;
+    }
+
+    .hover-box {
+      width: 200px;
+      height: 200px;
+      background-color: #3498db;
+      margin: 50px auto;
+      border-radius: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+ 
+</style>
 </head>
 <body>
-    
-<!-- Create a button. When it's clicked, change the text inside a paragraph. -->
 
-<h1 style="text-align: center; margin-top: 30px;">Cyber Square</h1>   
+
+<h1 style="text-align: center; margin-top: 30px;" id="headText">Cyber Square</h1>   
 <p id = "paragraph" style="text-align: center;">Cyber Square Professional is a cutting-edge IT training and placement company with a virtual cloud platform and a global presence across over 10+ countries, featuring branches in the India, UK, Canada, and UAE. Our immersive R&D experience in live projects, combined with a strategic blend of technical and soft skills sessions, equips you to excel in the competitive international IT recruitment arena.</p>
 
+<!-- Create a button. When it's clicked, change the text inside a paragraph. -->
+<button id="changeContent" style="height: 30px;">Change Text</button>
+
+<!-- On button click, change the color of a heading to red. -->
+<button id="changeheadColor" style="height: 30px;">Change head Colour</button>
+
+<!-- Create a toggle button that hides or shows a paragraph when clicked. -->
+<button id="hidePara" style="height: 30px;">Click here to Hide/Show paragraph</button>
+<br><br>
 
 
+<!-- Create a text input. As the user types, display the current value in a <span> below it. -->
+
+<h2>Text Input Preview</h2>
+<input type="text" id="userInput" placeholder="Type something..." />
+<p>Current value: <span id="liveOutput"></span></p>
+
+<!-- Create an input box and a button. On clicking the button, add the input value as a new <li> in a list. -->
+<h2>Fruits</h2>
+<ul id="listitems">
+    <li>Apple</li>
+    <li>Orange</li>
+    <li>Grape</li>
+</ul>
+<h2>Add a New</h2>
+<input type="text" id="inputItem" placeholder="Enter course name" />
+<button id="addItem">Add Item</button>
+
+<!-- Add a button that removes the last item from a <ul> when clicked. -->
+<h2>Remove Last Item</h2>
+<button id="remLastItem">Remove Last List Item</button><br><br>
+
+<!-- Click a button to change the image shown on the page to a different one. -->
+<img src="flower1.png" id="CurrentImg"><br>
+<button id="changeImg">change Image</button>
+
+
+<!-- Show how many times a button has been clicked using a counter displayed on the page. -->
+<h1>Click Counter</h1>
+  <button id="clickButton">Click Me!</button>
+  <div id="counter">Clicked 0 times</div>
+
+<!-- Add buttons with color names. When one is clicked, the background color of the page changes to that color. -->
+
+<div class="changeColourbtn" style="height: 30px; "><br><br>
+<button id="changeColour" style="height: 30px;">Click here to change background colour</button>
+<br><br>
+
+<!-- Clicking a button disables it and changes its text to "Submitted". -->
+  <button id="submitButton">Submit</button>
+
+
+<!-- Create a box. When the user hovers over it, change its background color. -->
+
+<h2>Hover Box</h2>
+<div class="hover-box" id="box"></div>
+
+
+<!-- Each time you click a button, create and add a new paragraph with some text to the page. -->
+<h2>Click here to add paragraph</h2>
+
+<button id="btnaddpara">Click here to add new paragraph</button>
+<div id="ParaAdded"></div>
+
+
+
+<!-- Create a form with a text input. When submitted, check if the input is empty. If it is, show an alert. -->
+
+<h2 style="margin-top: 80px;">Form with name and email</h2>
+<form id="userForm"> 
+    <label for="nameInput">Name:</label>
+    <input type="text" id="nameInput"><br><br>
+    <label for="emailInput">Email Id:</label>
+    <input type="email" id="emailInput"><br><br>
+    <button id="subbtn">Submit</button>
+</form>
+<br><br><br>
+
+<!-- If a checkbox is checked, show a message. If unchecked, hide the message. -->
+  <label>
+    <input type="checkbox" id="toggleCheckbox" style="width: 20px; height: 50px;">
+    <span style="font-size: 20px;">Show Message</span>
+  </label>
+<div id="message" style="display: none;">The checkbox is checked!</div>
+
+<!-- Log each key pressed by the user inside an input field to the console. -->
+ <h2>Type something below:</h2>
+<input type="text" id="myInput" placeholder="Start typing..." />
+
+<!-- Display how many characters a user has typed in a textarea in real time. -->
+
+  <h2>Character Counter</h2>
+  <textarea id="charCount" placeholder="Start typing..." rows="5" cols="40"></textarea>
+  <p>Characters typed: <span id="count">0</span></p>
+
+<!-- Use buttons like “Small”, “Medium”, “Large” to change the font size of a paragraph. -->
+<p id="parasize">Cyber Square Professional is a cutting-edge IT training and placement company with a virtual cloud platform and a global presence across over 10+ countries, featuring branches in the India, UK, Canada, and UAE. Our immersive R&D experience in live projects, combined with a strategic blend of technical and soft skills sessions, equips you to excel in the competitive international IT recruitment arena.</p>
+<button id="fontsmall">Small</button>
+<button id="fontMedium">Medium</button>
+<button id="fontLarge">Large</button>
+<script src="dombasic.js"></script>
+
+<!-- Create a toggle button that switches the page between light and dark modes by changing the body class. -->
+<h2>Create a toggle button that switches the page between light and dark modes by changing the body class.</h2>
+<button id="Modechanger" style="height: 40px; width: 250px; margin-bottom: 30px;">Light/Dark Mode</button>
+<br><br>
+
+
+<!-- Create a button that appears after scrolling down, and scrolls the page to the top when clicked. -->
+<h2>Scroll Up Button</h2>
+<button id="scrollup" style="height: 30px; width: 100px;">Scroll Up</button>
 </body>
 </html>
