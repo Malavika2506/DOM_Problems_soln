@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Asynchronous</title>
+</head>
+<body>
+    <h2>Promise Asynchronous</h2>
+    <script>
+        function function1(){
+            return "This is data 1";
+        }
+
+        function function2() {
+            return new Promise(function (resolve, reject) {
+                setTimeout(function () {
+                    resolve('This is data 2')
+                },4000);
+            })
+        }
+
+        function function3(){
+            return "This is data 3";
+        }
+
+        data1 = function1();
+        console.log(data1);
+
+        let data2 = function2();
+        console.log(data2);
+
+        data3 = function3();
+        console.log(data3);
+    </script>
+</body>
+</html>

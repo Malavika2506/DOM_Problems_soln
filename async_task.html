@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Async Task</title>
+  </head>
+  <body>
+    <h2>Asynchronous Operation using async and await</h2>
+    <script>
+      // Problem1: Write an async function that waits 2 seconds and then prints "Hello after 2 seconds"
+      async function hello() {
+        let display = new Promise((resolve) => {
+          setTimeout(() => {
+            resolve("Hello");
+          }, 2000);
+        });
+        console.log(await display);
+      }
+      hello();
+
+      //Problem2: Use fetch() to get a TODO item from https://jsonplaceholder.typicode.com/todos/1 and print its title
+
+      async function fetchdata() {
+        let response = await fetch(
+          "https://jsonplaceholder.typicode.com/posts/1"
+        );
+        let data = await response.json();
+        console.log(data.title);
+      }
+      fetchdata();
+
+      //Problem3: Write an async function that:
+      // Waits 1 second and prints "Step 1".
+      // Waits another 1 second and prints "Step 2".
+      // Waits another 1 second and prints "Step 3".
+      // Expected Output (with 1s delay each)
+
+      async function newfunction() {
+        let step1 = new Promise((resolve) => {
+          setTimeout(() => {
+            resolve("Step1");
+          }, 2000);
+        });
+        let step2 = new Promise((resolve) => {
+          setTimeout(() => {
+            resolve("Step2");
+          }, 4000);
+        });
+        let step3 = new Promise((resolve) => {
+          setTimeout(() => {
+            resolve("Step3");
+          }, 6000);
+        });
+
+        console.log(await step1);
+        console.log(await step2);
+        console.log(await step3);
+      }
+      newfunction();
+
+      // Problem4:   Fetch two TODO items (/todos/1 and /todos/2) at the same time using Promise.all. Print their titles
+      async function fetchTodos() {
+        const url1 = "https://jsonplaceholder.typicode.com/todos/1";
+        const url2 = "https://jsonplaceholder.typicode.com/todos/2";
+
+        // Start both fetches at the same time
+        const [response1, response2] = await Promise.all([
+          fetch(url1),
+          fetch(url2),
+        ]);
+
+        // Convert both responses to JSON
+        const [todo1, todo2] = await Promise.all([
+          response1.json(),
+          response2.json(),
+        ]);
+
+        // Print their titles
+        console.log("Todo 1:", todo1.title);
+        console.log("Todo 2:", todo2.title);
+      }
+
+      fetchTodos();
+
+      // Problem5:Write an async function to fetch data from a wrong URL (like "https://wrong.url") Handle the error using try...catch and print "Something went wrong" instead of crashing.
+        async function fetch_data() {
+          try {
+            let response = await fetch("https://wrong.url");
+            let data = await response.json();
+            console.log(data);
+          } catch (error) {
+            console.error("Something went wrong", error);
+          }
+        }
+        fetch_data();
+
+      // Problem6:Fetch /users/1 from https://jsonplaceholder.typicode.com/users/1,use await response.json() and print the user’s name and email.
+      async function getdata() {
+        let response = await fetch(
+          "https://jsonplaceholder.typicode.com/users/1"
+        );
+        let data = await response.json();
+        console.log("Name:", data.username, "Email:", data.email);
+      }
+      getdata();
+
+      // Problem7:Create two async functions, one that resolves in 2s and another in 1s.Run both, and print which one finished first
+      function sampleasync(ms, name) {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve(name); // After waiting, it tells us which task finished
+          }, ms);
+        });
+      }
+
+      // Task that takes 2 seconds
+      async function taskOne() {
+        const result = await sampleasync(2000, "Task One");
+        return result;
+      }
+
+      // Task that takes 1 second
+      async function taskTwo() {
+        const result = await sampleasync(1000, "Task Two");
+        return result;
+      }
+
+      // Run both tasks and find out which finishes first
+      async function runTasks() {
+        const promise1 = taskOne(); // starts Task One
+        const promise2 = taskTwo(); // starts Task Two
+
+        // This waits for the first one to finish
+        const firstDone = await Promise.race([promise1, promise2]);
+        console.log(`${firstDone} finished first`);
+
+        // This waits for both to finish
+        const allDone = await Promise.all([promise1, promise2]);
+        console.log("All tasks finished:", allDone);
+      }
+      runTasks();
+
+
+    </script>
+  </body>
+</html>
