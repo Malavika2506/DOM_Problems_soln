@@ -7,5 +7,31 @@
 </head>
 <body>
     <h1>Advanced JS Task</h1>
+    <button onclick="countClicks()">Click me</button>
+<p id="count"></p>
+
+<script>
+  function countClicks() {
+    let count = Number(localStorage.getItem("clicks")) || 0;
+    count++;
+    localStorage.setItem("clicks", count);
+    document.getElementById("count").innerText = `Clicked ${count} times`;
+  }
+
+  // On page load, show current count
+  document.getElementById("count").innerText = `Clicked ${Number(localStorage.getItem("clicks")) || 0} times`;
+
+  const user = { name: "Alice", age: 25 };
+
+// Save object (convert to string first)
+localStorage.setItem("user", JSON.stringify(user));
+
+// Get object (convert back to object)
+const storedUser = JSON.parse(localStorage.getItem("user"));
+console.log(storedUser.name); // Output: Alice
+
+</script>
+
+
 </body>
 </html>

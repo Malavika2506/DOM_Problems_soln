@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation Example</title>
+    <style>
+      
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      input,
+      button {
+        margin-top: 5px;
+        margin-bottom: 15px;
+        padding: 8px;
+        width: 300px;
+      }
+
+      label {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+      <label for="firstName">Name:</label><br />
+      <input type="text" id="firstName" required /><br />
+
+      <label for="email">Email:</label><br />
+      <input type="email" id="email" required /><br />
+
+      <label for="password">Password:</label><br />
+      <input type="password" id="password" required /><br />
+
+      <label for="confirmPassword">Confirm Password:</label><br />
+      <input type="password" id="confirmPassword" required /><br />
+
+      <label for="age">Age:</label><br />
+      <input type="number" id="age" required /><br />
+
+      <label for="phone">Phone Number:</label><br />
+      <input type="text" id="phone" required /><br />
+
+      <label>Gender:</label><br />
+      <input type="radio" name="gender" value="Male" /> Male
+      <input type="radio" name="gender" value="Female" /> Female
+      <input type="radio" name="gender" value="Other" /> Other<br /><br />
+
+      <input type="checkbox" id="terms" /> I agree to Terms & Conditions<br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function validateForm() {
+        let firstName = document.getElementById("firstName").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let confirmPassword = document
+          .getElementById("confirmPassword")
+          .value.trim();
+        let age = document.getElementById("age").value.trim();
+        let phoneNumber = document.getElementById("phone").value.trim();
+        let gender = document.querySelector('input[name="gender"]:checked');
+        let terms = document.getElementById("terms").checked;
+
+        // First Name
+        if (firstName === "") {
+          alert("First name is required!");
+          return false;
+        }
+
+        // Email
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!email.match(emailPattern)) {
+          alert("Please enter a valid email!");
+          return false;
+        }
+
+        // Password
+        let passwordPattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+        if (!password.match(passwordPattern)) {
+          alert(
+            "Password must be at least 6 characters, include uppercase, lowercase, and a number!"
+          );
+          return false;
+        }
+
+        // Confirm Password
+        if (password !== confirmPassword) {
+          alert("Passwords do not match!");
+          return false;
+        }
+
+        // Age
+        if (age === "" || isNaN(age) || age < 18) {
+          alert("You must be at least 18 years old!");
+          return false;
+        }
+
+        // Phone Number
+        let phonePattern = /^[0-9]{10}$/;
+        if (!phoneNumber.match(phonePattern)) {
+          alert("Phone number must be exactly 10 digits!");
+          return false;
+        }
+
+        // Gender
+        if (!gender) {
+          alert("Please select your gender!");
+          return false;
+        }
+
+        // Terms
+        if (!terms) {
+          alert("You must agree to the Terms & Conditions!");
+          return false;
+        }
+
+        alert("Form submitted successfully!");
+        return true;
+      }
+    </script>
+  </body>
+</html>
